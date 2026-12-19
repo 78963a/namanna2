@@ -74,38 +74,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
 
 
-  const handleActivate = (taskId: string, chunkId: string) => {
-    setConfirmModal({
-      isOpen: true,
-      title: "루틴 활성화",
-      message: "오늘은 쉬는 요일입니다. 활성화하시겠습니까?",
-      onConfirm: () => {
-        _setUserData(prev => ({
-          ...prev,
-          forcedActiveTasks: {
-            ...prev.forcedActiveTasks,
-            [todayStr]: {
-              ...(prev.forcedActiveTasks?.[todayStr] || {}),
-              [taskId]: true
-            }
-          },
-          routineChunks: prev.routineChunks.map(c => {
-            if (c.id === chunkId) {
-              return {
-                ...c,
-                activeTaskId: taskId
-              };
-            }
-            return c;
-          })
-        }));
-        _setSelectedChunkId(chunkId);
-        _setActiveTab('execution');
-        setConfirmModal((prev: any) => ({ ...prev, isOpen: false }));
-      }
-    });
-  };
-
   const toggleExpand = (e: React.MouseEvent, chunkId: string) => {
     e.stopPropagation();
     setExpandedGroups(prev => ({ ...prev, [chunkId]: !prev[chunkId] }));
@@ -381,7 +349,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         currentTime={currentTime}
                         chunkTasks={chunk.tasks}
                         isScheduledToday={isTaskScheduledToday(task, chunk, effectiveDate, userData)}
-                        onActivate={(id) => handleActivate(id, chunk.id)}
                         activeTaskId={globalActiveTask?.chunkId === chunk.id ? globalActiveTask.task.id : chunk.activeTaskId}
                       />
                     </div>
